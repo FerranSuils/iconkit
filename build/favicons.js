@@ -2,7 +2,7 @@
 // logo maestro brand/iconkit-logo.png (1024×1024, PNG 8-bit). Repetible; ejecutar
 // tras cambiar el logo maestro:  node build/favicons.js
 // Salidas (en brand/, que build/gen/landing.js copia a dist/ en cada build):
-//   favicon-32.png · favicon-48.png · apple-touch-icon.png · iconkit-logo-256.png
+//   favicon-32.png · favicon-48.png · apple-touch-icon.png · iconkit-logo-96.png · iconkit-logo-256.png
 // Redimensionado por promedio de caja, sin dependencias (solo node:zlib).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -15,6 +15,7 @@ const MASTER = path.join(BRAND, 'iconkit-logo.png');
 const SIZES = [
   ['favicon-32.png', 32],
   ['favicon-48.png', 48],
+  ['iconkit-logo-96.png', 96],
   ['apple-touch-icon.png', 180],
   ['iconkit-logo-256.png', 256],
 ];

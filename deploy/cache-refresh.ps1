@@ -1,4 +1,4 @@
-# IconKit — reinicio semanal de la caché del CDN (tarea programada: domingos 03:00).
+﻿# IconKit — reinicio semanal de la caché del CDN (tarea programada: domingos 03:00).
 #
 # Qué hace: cambia el token de caché "?c=" del CSS en el index.html YA DESPLEGADO.
 # Como el CSS (4,5 MB) se cachea 7 días en el navegador y el index.html va con
@@ -14,12 +14,8 @@ try {
   if (-not (Test-Path $idx)) { throw "no existe $idx" }
   $stamp = Get-Date -Format 'yyyyMMdd'
   $c = [System.IO.File]::ReadAllText($idx)
-  # Reemplaza .css?c=<loquesea> por .css?c=<fecha>. Si no había token, lo añade.
-  if ($c -match '\.css\?c=[^"'']*') {
-    $new = [regex]::Replace($c, '(\.css)\?c=[^"'']*', ('${1}?c=' + $stamp))
-  } else {
-    $new = [regex]::Replace($c, '(\.css)(")', ('${1}?c=' + $stamp + '${2}'), 1)
-  }
+  # Reemplaza ?c=<loquesea> en assets versionados (.css / .json / .webp / .png) por ?c=<fecha>.
+  $new = [regex]::Replace($c, '(\.(?:css|json|webp|png))\?c=[^"''\s]+', ('${1}?c=' + $stamp))
   if ($new -ne $c) {
     [System.IO.File]::WriteAllText($idx, $new)
     Add-Content $log ("{0}  reinicio OK -> ?c={1}" -f (Get-Date -Format 's'), $stamp)
